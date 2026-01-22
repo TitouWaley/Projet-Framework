@@ -1,0 +1,204 @@
+/* --- 1. FOND GÉNÉRAL (Thème Pokémon Y - Yveltal) --- */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #b71c1c; /* Rouge sombre Yveltal */
+  background-image: url("https://upload.wikimedia.org/wikipedia/commons/5/53/Pok%C3%A9_Ball_icon.svg");
+  background-size: 100px;
+  background-blend-mode: soft-light;
+  background-attachment: fixed;
+  color: #333;
+}
+
+/* --- 2. NAVBAR --- */
+.navbar {
+  background-color: #1a1a1a; /* Noir style Yveltal */
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 4px solid #b71c1c;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.nav-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.pokedex-light {
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle at 15px 15px, #4fc3f7, #0288d1);
+  border-radius: 50%;
+  border: 4px solid white;
+  box-shadow: 0 0 15px #0288d1;
+}
+
+.nav-band {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 8px 15px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.nav-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-weight: 800;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-size: 0.85rem;
+  color: white;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.3);
+}
+
+.btn-home {
+  background: linear-gradient(to bottom, #1e88e5, #1565c0);
+  border: 1px solid #64b5f6;
+}
+
+.btn-fav {
+  background: linear-gradient(to bottom, #fdd835, #fbc02d);
+  color: #333;
+  border: 1px solid #fff176;
+}
+
+.nav-button:hover { transform: translateY(-2px); filter: brightness(1.1); }
+.nav-button:active { transform: translateY(2px); box-shadow: none; }
+
+/* --- 3. BARRE DE RECHERCHE & TITRE --- */
+h1 {
+  text-align: center;
+  color: white;
+  text-shadow: 4px 4px 0 #000;
+  font-size: 3rem;
+  margin-top: 30px;
+  text-transform: uppercase;
+  font-style: italic; /* Style dynamique Pokémon Y */
+}
+
+.search-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+  padding: 0 20px;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 500px;
+  padding: 15px 25px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 50px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  outline: none;
+}
+
+/* --- 4. CARTES --- */
+.pokemon-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  background-color: white;
+  border: 4px solid white;
+  border-radius: 20px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  border-color: #ef5350;
+  cursor: pointer;
+}
+
+.card img { width: 120px; height: 120px; }
+.card h3 { text-transform: capitalize; margin: 10px 0; color: #333; font-weight: 800; }
+.card a { text-decoration: none; background-color: #d32f2f; color: white; padding: 8px 20px; border-radius: 20px; font-weight: bold; display: inline-block; }
+
+/* --- 5. NOUVEAU : DÉTAILS ET STATS --- */
+.detail-card {
+  background: white;
+  max-width: 600px;
+  margin: 0 auto;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  text-align: center;
+}
+
+.types-container {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.type-badge {
+  padding: 5px 15px;
+  border-radius: 20px;
+  color: white;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.stats-container {
+  text-align: left;
+  margin-top: 20px;
+  background: #f5f5f5;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.stat-name { width: 100px; font-weight: bold; color: #555; font-size: 0.9rem; text-transform: uppercase; }
+.stat-bar-bg { flex-grow: 1; height: 10px; background: #ddd; border-radius: 5px; overflow: hidden; }
+.stat-bar-fill { height: 100%; background: #4caf50; border-radius: 5px; }
+.stat-value { width: 40px; text-align: right; font-weight: bold; margin-left: 10px; }
+
+/* Liste des couleurs de types simplifiée */
+.type-grass { background: #78c850; }
+.type-fire { background: #f08030; }
+.type-water { background: #6890f0; }
+.type-bug { background: #a8b820; }
+.type-normal { background: #a8a878; }
+.type-poison { background: #a040a0; }
+.type-electric { background: #f8d030; }
+.type-ground { background: #e0c068; }
+.type-fairy { background: #ee99ac; }
+.type-fighting { background: #c03028; }
+.type-psychic { background: #f85888; }
+.type-rock { background: #b8a038; }
+.type-ghost { background: #705898; }
+.type-ice { background: #98d8d8; }
+.type-dragon { background: #7038f8; }
+.type-dark { background: #705848; }
+.type-steel { background: #b8b8d0; }
+.type-flying { background: #a890f0; }
